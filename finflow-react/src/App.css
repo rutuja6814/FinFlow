@@ -1,0 +1,3021 @@
+/* ========================================
+   FINFLOW - Modern UI Design System
+   Minimalistic, Futuristic, Animated
+   ======================================== */
+
+/* ========== CSS VARIABLES ========== */
+:root {
+  /* Brand Colors - Vibrant Gradients */
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --primary-dark: #4f46e5;
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  --secondary: #8b5cf6;
+  --success: #10b981;
+  --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --danger: #ef4444;
+  --danger-gradient: linear-gradient(135deg, #f43f5e 0%, #dc2626 100%);
+  --warning: #f59e0b;
+  --warning-gradient: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  --info: #06b6d4;
+  --info-gradient: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+
+  /* Neutral Colors */
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+
+  /* Background */
+  --bg-primary: #f9fafb;
+  --bg-secondary: #ffffff;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== GLOBAL STYLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    sans-serif;
+  background: var(--bg-primary);
+  color: var(--gray-900);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== SMOOTH PAGE TRANSITIONS ========== */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all var(--transition-slow);
+}
+
+/* ========== MODERN CARD STYLES ========== */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+
+.card-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.card-gradient {
+  background: var(--primary-gradient);
+  color: var(--white);
+  border: none;
+}
+
+/* ========== STAT CARDS (Dashboard) ========== */
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  border-left: 4px solid;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    rgba(99, 102, 241, 0.05) 50%
+  );
+  border-radius: 0 0 0 100%;
+  transition: all var(--transition-slow);
+}
+
+.stat-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+}
+
+.stat-card:hover::before {
+  width: 150px;
+  height: 150px;
+}
+
+.stat-card-success {
+  border-left-color: var(--success);
+}
+
+.stat-card-danger {
+  border-left-color: var(--danger);
+}
+
+.stat-card-info {
+  border-left-color: var(--info);
+}
+
+.stat-card-warning {
+  border-left-color: var(--warning);
+}
+
+.stat-card-primary {
+  border-left-color: var(--primary);
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  padding: 0.625rem 1.25rem;
+  transition: all var(--transition);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-success {
+  background: var(--success-gradient);
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+.btn-danger {
+  background: var(--danger-gradient);
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ========== INPUTS & FORMS ========== */
+.form-control {
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  transition: all var(--transition);
+  background: var(--white);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  transform: translateY(-1px);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 0.5rem;
+  display: block;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ========== BADGES ========== */
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* ========== TABLES ========== */
+.table {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.table thead {
+  background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+}
+
+.table thead th {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--gray-600);
+  padding: 1rem;
+  border: none;
+}
+
+.table tbody tr {
+  transition: all var(--transition);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.table tbody tr:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0.05) 0%,
+    transparent 100%
+  );
+  transform: scale(1.01);
+}
+
+.table tbody td {
+  padding: 1rem;
+  vertical-align: middle;
+}
+
+/* ========== PROGRESS BARS ========== */
+.progress {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--gray-200);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--primary-gradient);
+  border-radius: var(--radius-full);
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+/* ========== MODALS ========== */
+.modal-content {
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--gray-200);
+  padding: 1.5rem;
+  background: linear-gradient(135deg, var(--gray-50) 0%, transparent 100%);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--gray-200);
+  padding: 1rem 1.5rem;
+  background: var(--gray-50);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  animation: slideDown 0.3s ease-out;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--gray-700);
+  transition: all var(--transition);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.nav-link::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--primary-gradient);
+  transition: all var(--transition);
+  transform: translateX(-50%);
+}
+
+.nav-link:hover {
+  color: var(--primary);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.nav-link:hover::before {
+  width: 80%;
+}
+
+.nav-link.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.nav-link.active::before {
+  width: 80%;
+}
+
+/* ========== ALERTS ========== */
+.alert {
+  border: none;
+  border-radius: var(--radius-lg);
+  border-left: 4px solid;
+  padding: 1rem 1.5rem;
+  animation: slideInRight 0.3s ease-out;
+  box-shadow: var(--shadow);
+}
+
+.alert-success {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.1) 0%,
+    rgba(16, 185, 129, 0.05) 100%
+  );
+  border-left-color: var(--success);
+  color: var(--gray-800);
+}
+
+.alert-danger {
+  background: linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.1) 0%,
+    rgba(239, 68, 68, 0.05) 100%
+  );
+  border-left-color: var(--danger);
+  color: var(--gray-800);
+}
+
+.alert-warning {
+  background: linear-gradient(
+    135deg,
+    rgba(245, 158, 11, 0.1) 0%,
+    rgba(245, 158, 11, 0.05) 100%
+  );
+  border-left-color: var(--warning);
+  color: var(--gray-800);
+}
+
+.alert-info {
+  background: linear-gradient(
+    135deg,
+    rgba(6, 182, 212, 0.1) 0%,
+    rgba(6, 182, 212, 0.05) 100%
+  );
+  border-left-color: var(--info);
+  color: var(--gray-800);
+}
+
+/* ========== LOADING SPINNER ========== */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+  border: 4px solid var(--gray-200);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-sm {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-width: 2px;
+}
+
+/* ========== CHATBOT MESSAGES ========== */
+.chat-message {
+  padding: 0.875rem 1.25rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 0.75rem;
+  max-width: 80%;
+  animation: messageSlideIn 0.3s ease-out;
+  box-shadow: var(--shadow-sm);
+}
+
+.chat-message-user {
+  background: var(--primary-gradient);
+  color: var(--white);
+  margin-left: auto;
+  border-bottom-right-radius: 0.25rem;
+}
+
+.chat-message-assistant {
+  background: var(--white);
+  color: var(--gray-800);
+  border: 1px solid var(--gray-200);
+  border-bottom-left-radius: 0.25rem;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ========== UTILITY CLASSES ========== */
+.fade-in {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.slide-in-left {
+  animation: slideIn 0.3s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.hover-lift {
+  transition: all var(--transition);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hover-scale {
+  transition: all var(--transition);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-xl);
+}
+
+.gradient-text {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ========== RESPONSIVE UTILITIES ========== */
+@media (max-width: 768px) {
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .card {
+    border-radius: var(--radius-md);
+  }
+
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .chat-message {
+    max-width: 90%;
+  }
+}
+
+/* ========== SCROLLBAR STYLING ========== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-400);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ========== TRANSITIONS FOR SMOOTH UX ========== */
+* {
+  transition: color var(--transition), background-color var(--transition),
+    border-color var(--transition);
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  transition: all var(--transition);
+}
+
+/* ========== FOCUS STYLES ========== */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ========== SKELETON LOADER ========== */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--gray-200) 25%,
+    var(--gray-100) 50%,
+    var(--gray-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius);
+}
+
+.skeleton-text {
+  height: 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius);
+}
+
+.skeleton-card {
+  height: 200px;
+  border-radius: var(--radius-lg);
+}
+
+/* ========== SUCCESS ANIMATION ========== */
+@keyframes checkmark {
+  0% {
+    stroke-dashoffset: 50;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: checkmark 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+/* ========== PRINT STYLES ========== */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid var(--gray-300);
+  }
+}
+
+/* ========================================
+   CONSISTENT DARK MODE - DEEP BLACK
+   Pitch black with subtle gradients
+   ======================================== */
+
+/* Dark Mode Root Variables */
+:root[data-theme="dark"] {
+  /* Deep Black Backgrounds */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #121212;
+  --bg-tertiary: #1a1a1a;
+  --bg-elevated: #1e1e1e;
+
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --text-muted: #a0a0a0;
+  --text-disabled: #707070;
+
+  /* Border Colors */
+  --border-subtle: #2a2a2a;
+  --border-medium: #3a3a3a;
+  --border-strong: #4a4a4a;
+
+  /* Component Backgrounds */
+  --card-bg: #121212;
+  --card-hover: #1a1a1a;
+  --input-bg: #1a1a1a;
+  --modal-bg: #121212;
+  --table-bg: #121212;
+  --navbar-bg: #0f0f0f;
+
+  /* Glassmorphism Dark */
+  --glass-bg: rgba(18, 18, 18, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.1);
+
+  /* Primary Colors - Keep vibrant */
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --primary-dark: #4f46e5;
+
+  /* Success/Error/Warning - Adjusted for dark */
+  --success-dark: #10b981;
+  --danger-dark: #ef4444;
+  --warning-dark: #f59e0b;
+  --info-dark: #06b6d4;
+}
+
+/* ========== BODY & ROOT ========== */
+body.dark-mode {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  min-height: 100vh;
+}
+
+.dark-mode #root {
+  background: #0a0a0a !important;
+  min-height: 100vh;
+}
+
+.dark-mode .container-fluid,
+.dark-mode .container {
+  background: transparent !important;
+}
+
+/* ========== CARDS ========== */
+.dark-mode .card {
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .card-header {
+  background: linear-gradient(135deg, #1a1a1a 0%, #121212 100%) !important;
+  border-bottom: 1px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .card-body {
+  background: #121212 !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .card-footer {
+  background: #1a1a1a !important;
+  border-top: 1px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .card:hover {
+  border-color: #6366f1 !important;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.2) !important;
+}
+
+/* ========== STAT CARDS ========== */
+.dark-mode .stat-card {
+  background: linear-gradient(135deg, #1a1a1a 0%, #121212 100%) !important;
+  border-color: #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .stat-card::before {
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    rgba(99, 102, 241, 0.05) 50%
+  ) !important;
+}
+
+.dark-mode .stat-card:hover {
+  background: linear-gradient(135deg, #1e1e1e 0%, #1a1a1a 100%) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Keep stat card colors vibrant */
+.dark-mode .stat-card-success {
+  border-left-color: #10b981 !important;
+}
+
+.dark-mode .stat-card-danger {
+  border-left-color: #ef4444 !important;
+}
+
+.dark-mode .stat-card-info {
+  border-left-color: #06b6d4 !important;
+}
+
+.dark-mode .stat-card-warning {
+  border-left-color: #f59e0b !important;
+}
+
+/* ========== NAVBAR ========== */
+.dark-mode .navbar {
+  background: #0f0f0f !important;
+  border-bottom: 1px solid #2a2a2a !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark-mode .navbar-brand {
+  color: #ffffff !important;
+}
+
+.dark-mode .nav-link {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .nav-link:hover {
+  color: #6366f1 !important;
+  background: rgba(99, 102, 241, 0.1) !important;
+}
+
+.dark-mode .nav-link.active {
+  color: #6366f1 !important;
+  background: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ========== DROPDOWNS ========== */
+.dark-mode .dropdown-menu {
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark-mode .dropdown-item {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .dropdown-item:hover {
+  background: rgba(99, 102, 241, 0.15) !important;
+  color: #6366f1 !important;
+}
+
+.dark-mode .dropdown-divider {
+  border-color: #2a2a2a !important;
+}
+
+/* ========== TABLES ========== */
+.dark-mode .table {
+  background: #121212 !important;
+  color: #ffffff !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+.dark-mode .table thead {
+  background: linear-gradient(135deg, #1a1a1a 0%, #141414 100%) !important;
+  border-bottom: 1px solid #2a2a2a !important;
+}
+
+.dark-mode .table thead th {
+  color: #e0e0e0 !important;
+  border-bottom: 1px solid #2a2a2a !important;
+}
+
+.dark-mode .table tbody tr {
+  border-bottom: 1px solid #1a1a1a !important;
+  background: #121212 !important;
+}
+
+.dark-mode .table tbody tr:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0.1) 0%,
+    transparent 100%
+  ) !important;
+}
+
+.dark-mode .table tbody td {
+  color: #ffffff !important;
+  border-bottom: 1px solid #1a1a1a !important;
+}
+
+/* ========== FORMS ========== */
+.dark-mode .form-control {
+  background: #1a1a1a !important;
+  border: 2px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .form-control:focus {
+  background: #1e1e1e !important;
+  border-color: #6366f1 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+}
+
+.dark-mode .form-control::placeholder {
+  color: #707070 !important;
+}
+
+.dark-mode .form-label {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .form-select {
+  background: #1a1a1a !important;
+  border: 2px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .form-check-input {
+  background-color: #1a1a1a !important;
+  border-color: #2a2a2a !important;
+}
+
+.dark-mode .form-check-input:checked {
+  background-color: #6366f1 !important;
+  border-color: #6366f1 !important;
+}
+
+.dark-mode .form-check-label {
+  color: #e0e0e0 !important;
+}
+
+/* ========== MODALS ========== */
+.dark-mode .modal-content {
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .modal-header {
+  background: linear-gradient(135deg, #1a1a1a 0%, #121212 100%) !important;
+  border-bottom: 1px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .modal-title {
+  color: #ffffff !important;
+}
+
+.dark-mode .modal-body {
+  background: #121212 !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .modal-footer {
+  background: #1a1a1a !important;
+  border-top: 1px solid #2a2a2a !important;
+}
+
+.dark-mode .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.dark-mode .modal-backdrop {
+  background-color: #000000 !important;
+}
+
+.dark-mode .modal-backdrop.show {
+  opacity: 0.8 !important;
+}
+
+/* ========== BUTTONS ========== */
+.dark-mode .btn-outline-primary {
+  color: #6366f1 !important;
+  border-color: #6366f1 !important;
+}
+
+.dark-mode .btn-outline-primary:hover {
+  background: #6366f1 !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .btn-outline-secondary {
+  color: #e0e0e0 !important;
+  border-color: #2a2a2a !important;
+}
+
+.dark-mode .btn-outline-secondary:hover {
+  background: #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+/* ========== BADGES ========== */
+.dark-mode .badge {
+  filter: brightness(1.1);
+}
+
+.dark-mode .badge.bg-secondary {
+  background: #3a3a3a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .badge.bg-light {
+  background: #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+/* ========== ALERTS ========== */
+.dark-mode .alert {
+  border: 1px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .alert-success {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.15) 0%,
+    rgba(16, 185, 129, 0.08) 100%
+  ) !important;
+  border-left: 4px solid #10b981 !important;
+  color: #6ee7b7 !important;
+}
+
+.dark-mode .alert-danger {
+  background: linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.15) 0%,
+    rgba(239, 68, 68, 0.08) 100%
+  ) !important;
+  border-left: 4px solid #ef4444 !important;
+  color: #fca5a5 !important;
+}
+
+.dark-mode .alert-warning {
+  background: linear-gradient(
+    135deg,
+    rgba(245, 158, 11, 0.15) 0%,
+    rgba(245, 158, 11, 0.08) 100%
+  ) !important;
+  border-left: 4px solid #f59e0b !important;
+  color: #fcd34d !important;
+}
+
+.dark-mode .alert-info {
+  background: linear-gradient(
+    135deg,
+    rgba(6, 182, 212, 0.15) 0%,
+    rgba(6, 182, 212, 0.08) 100%
+  ) !important;
+  border-left: 4px solid #06b6d4 !important;
+  color: #67e8f9 !important;
+}
+
+/* ========== PROGRESS BARS ========== */
+.dark-mode .progress {
+  background: #1a1a1a !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+/* ========== TEXT COLORS ========== */
+.dark-mode .text-muted {
+  color: #a0a0a0 !important;
+}
+
+.dark-mode .text-dark {
+  color: #ffffff !important;
+}
+
+.dark-mode .text-secondary {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .text-body {
+  color: #ffffff !important;
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode h5,
+.dark-mode h6 {
+  color: #ffffff !important;
+}
+
+.dark-mode p {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode small {
+  color: #a0a0a0 !important;
+}
+
+/* ========== CHAT COMPONENTS ========== */
+.dark-mode .chat-container {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+}
+
+.dark-mode .chat-header {
+  background: rgba(18, 18, 18, 0.95) !important;
+  border-bottom: 1px solid #2a2a2a !important;
+}
+
+.dark-mode .chat-input {
+  background: rgba(18, 18, 18, 0.95) !important;
+  border-top: 1px solid #2a2a2a !important;
+}
+
+.dark-mode .chat-message-assistant {
+  background: rgba(26, 26, 26, 0.95) !important;
+  color: #ffffff !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+/* ========== TABS ========== */
+.dark-mode .nav-tabs {
+  border-bottom: 1px solid #2a2a2a !important;
+}
+
+.dark-mode .nav-tabs .nav-link {
+  color: #a0a0a0 !important;
+  border: none !important;
+}
+
+.dark-mode .nav-tabs .nav-link:hover {
+  color: #6366f1 !important;
+  border: none !important;
+}
+
+.dark-mode .nav-tabs .nav-link.active {
+  background: #121212 !important;
+  color: #6366f1 !important;
+  border-bottom: 2px solid #6366f1 !important;
+}
+
+.dark-mode .tab-content {
+  background: #121212 !important;
+  color: #ffffff !important;
+}
+
+/* ========== LIST GROUPS ========== */
+.dark-mode .list-group {
+  background: #121212 !important;
+}
+
+.dark-mode .list-group-item {
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .list-group-item:hover {
+  background: #1a1a1a !important;
+}
+
+/* ========== PAGINATION ========== */
+.dark-mode .pagination .page-link {
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .pagination .page-link:hover {
+  background: #1a1a1a !important;
+  color: #6366f1 !important;
+}
+
+.dark-mode .pagination .page-item.active .page-link {
+  background: #6366f1 !important;
+  border-color: #6366f1 !important;
+  color: #ffffff !important;
+}
+
+/* ========== BREADCRUMBS ========== */
+.dark-mode .breadcrumb {
+  background: #121212 !important;
+}
+
+.dark-mode .breadcrumb-item {
+  color: #a0a0a0 !important;
+}
+
+.dark-mode .breadcrumb-item.active {
+  color: #ffffff !important;
+}
+
+/* ========== TOOLTIPS ========== */
+.dark-mode .tooltip-inner {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+/* ========== POPOVERS ========== */
+.dark-mode .popover {
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+.dark-mode .popover-header {
+  background: #1a1a1a !important;
+  border-bottom: 1px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .popover-body {
+  color: #e0e0e0 !important;
+}
+
+/* ========== SCROLLBAR ========== */
+.dark-mode ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.dark-mode ::-webkit-scrollbar-track {
+  background: #0a0a0a !important;
+}
+
+.dark-mode ::-webkit-scrollbar-thumb {
+  background: #2a2a2a !important;
+  border-radius: 5px !important;
+}
+
+.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: #6366f1 !important;
+}
+
+/* ========== GRADIENT TEXT (SUBTLE) ========== */
+.dark-mode .gradient-text {
+  background: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========== HR / DIVIDERS ========== */
+.dark-mode hr {
+  border-color: #2a2a2a !important;
+  opacity: 1 !important;
+}
+
+/* ========== OFFCANVAS ========== */
+.dark-mode .offcanvas {
+  background: #121212 !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .offcanvas-header {
+  border-bottom: 1px solid #2a2a2a !important;
+}
+
+/* ========== ACCORDION ========== */
+.dark-mode .accordion {
+  background: #121212 !important;
+}
+
+.dark-mode .accordion-item {
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+.dark-mode .accordion-button {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .accordion-button:not(.collapsed) {
+  background: #1e1e1e !important;
+  color: #6366f1 !important;
+}
+
+.dark-mode .accordion-body {
+  background: #121212 !important;
+  color: #e0e0e0 !important;
+}
+
+/* ========== SMOOTH TRANSITIONS ========== */
+body,
+.card,
+.table,
+.form-control,
+.modal-content,
+.alert,
+.navbar,
+.dropdown-menu,
+.btn,
+.badge {
+  transition: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease !important;
+}
+
+/* ========== FORCE OVERRIDES ========== */
+.dark-mode * {
+  scrollbar-color: #2a2a2a #0a0a0a;
+}
+
+/* Fix any remaining white backgrounds */
+.dark-mode .bg-white {
+  background: #121212 !important;
+}
+
+.dark-mode .bg-light {
+  background: #1a1a1a !important;
+}
+
+.dark-mode .border-light {
+  border-color: #2a2a2a !important;
+}
+
+/* ========================================
+   ADDITIONAL FIXES - Tables & Borders
+   ======================================== */
+
+/* Fix Table Whitewash in Dark Mode */
+.dark-mode .table,
+.dark-mode .table-hover tbody tr,
+.dark-mode table {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .table thead th,
+.dark-mode table thead th {
+  background: #1a1a1a !important;
+  color: #e0e0e0 !important;
+  border-color: #2a2a2a !important;
+}
+
+.dark-mode .table tbody td,
+.dark-mode table tbody td {
+  background: #121212 !important;
+  color: #ffffff !important;
+  border-color: #1a1a1a !important;
+}
+
+.dark-mode .table-striped tbody tr:nth-of-type(odd) {
+  background-color: #151515 !important;
+}
+
+.dark-mode .table-hover tbody tr:hover {
+  background-color: #1a1a1a !important;
+}
+
+/* Fix Card Border Cutoffs */
+.card {
+  border-radius: 16px !important;
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+}
+
+.dark-mode .card {
+  border: 1px solid #2a2a2a !important;
+  overflow: hidden;
+}
+
+.card-header {
+  border-bottom: 1px solid var(--gray-200);
+  border-radius: 16px 16px 0 0 !important;
+}
+
+.dark-mode .card-header {
+  border-bottom: 1px solid #2a2a2a !important;
+}
+
+.card-body {
+  border-radius: 0 !important;
+}
+
+.card-footer {
+  border-top: 1px solid var(--gray-200);
+  border-radius: 0 0 16px 16px !important;
+}
+
+.dark-mode .card-footer {
+  border-top: 1px solid #2a2a2a !important;
+}
+
+/* Fix Stat Card Borders */
+.stat-card {
+  border-radius: 16px !important;
+  overflow: visible;
+  border: 1px solid var(--gray-200);
+}
+
+.dark-mode .stat-card {
+  border: 1px solid #2a2a2a !important;
+}
+
+/* Fix Analytics Text Visibility */
+.dark-mode small,
+.dark-mode .small {
+  color: #a0a0a0 !important;
+  font-weight: 500;
+}
+
+.dark-mode .text-sm {
+  color: #a0a0a0 !important;
+}
+
+/* Make transaction counts more visible */
+.dark-mode .badge.bg-secondary {
+  background: #4a4a4a !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* Fix any remaining white backgrounds */
+.dark-mode .bg-white,
+.dark-mode [style*="background: white"],
+.dark-mode [style*="background-color: white"],
+.dark-mode [style*="background:#fff"],
+.dark-mode [style*="background: #fff"] {
+  background: #121212 !important;
+}
+
+.dark-mode .bg-light {
+  background: #1a1a1a !important;
+}
+
+/* Fix React Bootstrap specific classes */
+.dark-mode .row,
+.dark-mode .col,
+.dark-mode .container,
+.dark-mode .container-fluid {
+  background: transparent !important;
+}
+
+/* Ensure proper layering */
+.dark-mode .card,
+.dark-mode .modal-content,
+.dark-mode .dropdown-menu {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fix any inline styles */
+.dark-mode div[style*="background: white"],
+.dark-mode div[style*="background-color: white"],
+.dark-mode div[style*="background:#fff"] {
+  background: #121212 !important;
+}
+
+/* ========== REMOVE ANIMATIONS FROM SMALL ELEMENTS ========== */
+
+/* Remove fade-in from ALL elements by default */
+.card,
+.badge,
+.alert,
+.list-group-item,
+.table tr,
+.chat-message,
+.message-bubble,
+small,
+.btn,
+.form-control {
+  animation: none !important;
+}
+
+/* ========== ONLY ANIMATE MAJOR TILES ========== */
+
+/* Stat Cards - Main dashboard cards */
+.stat-card {
+  animation: fadeInUp 0.5s ease-out !important;
+}
+
+.stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.stat-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* Main content cards - Large sections only */
+.card-main-content {
+  animation: fadeInUp 0.5s ease-out !important;
+}
+
+/* Section headers */
+.page-header {
+  animation: slideDown 0.3s ease-out !important;
+}
+
+/* Large data tables (not individual rows) */
+.main-data-table {
+  animation: fadeInUp 0.4s ease-out !important;
+}
+
+/* Budget cards - Main budget displays */
+.budget-card-main {
+  animation: fadeInUp 0.4s ease-out !important;
+}
+
+/* Analytics main sections */
+.analytics-section {
+  animation: fadeInUp 0.5s ease-out !important;
+}
+
+/* ========== NO ANIMATION ON THESE ========== */
+
+/* Small badges */
+.badge {
+  animation: none !important;
+}
+
+/* Table rows */
+.table tbody tr {
+  animation: none !important;
+}
+
+/* Individual transaction entries */
+.transaction-item {
+  animation: none !important;
+}
+
+/* Chat messages */
+.chat-message,
+.message-bubble {
+  animation: none !important;
+}
+
+/* Small cards like "Premium Active" */
+.card-sm,
+.card-inline {
+  animation: none !important;
+}
+
+/* List items */
+.list-group-item {
+  animation: none !important;
+}
+
+/* ========== ADMIN DASHBOARD DARK MODE FIXES ========== */
+
+/* Fix subtitle/description text */
+.dark-mode h2 + p,
+.dark-mode h2 + .text-muted,
+.dark-mode .page-subtitle {
+  color: #a0a0a0 !important;
+  opacity: 1 !important;
+}
+
+/* Fix main content areas */
+.dark-mode .card.border-0 {
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+.dark-mode .card.shadow-sm {
+  background: #121212 !important;
+}
+
+/* Fix large content sections */
+.dark-mode .tab-content,
+.dark-mode .tab-pane {
+  background: transparent !important;
+}
+
+/* Fix any remaining light backgrounds */
+.dark-mode div[class*="bg-"],
+.dark-mode div[class*="background"] {
+  background: transparent;
+}
+
+.dark-mode .bg-white {
+  background: #121212 !important;
+}
+
+.dark-mode .bg-light {
+  background: #1a1a1a !important;
+}
+
+/* ========== FIX STAT CARD ANIMATIONS ========== */
+
+/* Only stat cards in main dashboard animate */
+.dashboard-stats .stat-card,
+.admin-stats .stat-card {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Stagger animation */
+.dashboard-stats .stat-card:nth-child(1),
+.admin-stats .stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.dashboard-stats .stat-card:nth-child(2),
+.admin-stats .stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dashboard-stats .stat-card:nth-child(3),
+.admin-stats .stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.dashboard-stats .stat-card:nth-child(4),
+.admin-stats .stat-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* Remove animation from other stat cards */
+.stat-card:not(.dashboard-stats .stat-card):not(.admin-stats .stat-card) {
+  animation: none !important;
+}
+
+/* ========== HOVER ANIMATIONS - KEEP THESE ========== */
+
+/* Stat cards should still lift on hover */
+.stat-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+  animation: none; /* Don't re-trigger fade-in */
+}
+
+/* Main cards lift on hover */
+.card-main-content:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ========== PERFORMANCE OPTIMIZATION ========== */
+
+/* Use will-change only for animated elements */
+.stat-card,
+.card-main-content {
+  will-change: transform, box-shadow;
+}
+
+/* Remove will-change from non-animated */
+.badge,
+.table tr,
+.chat-message,
+.list-group-item {
+  will-change: auto;
+}
+
+/* ========== ADMIN SPECIFIC DARK MODE ========== */
+
+/* Admin header/title area */
+.dark-mode .admin-header,
+.dark-mode .admin-title {
+  color: #ffffff !important;
+}
+
+/* Admin description text */
+.dark-mode .admin-description,
+.dark-mode .admin-subtitle {
+  color: #b0b0b0 !important;
+}
+
+/* Fix "System management and financial oversight" text */
+.dark-mode h2 ~ p {
+  color: #a0a0a0 !important;
+}
+
+/* Main admin content cards */
+.dark-mode .admin-content-card {
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+/* ========== ENSURE CONSISTENT BACKGROUNDS ========== */
+
+/* Force all major containers to proper background */
+.dark-mode .container-fluid,
+.dark-mode .container {
+  background: transparent !important;
+}
+
+.dark-mode .row {
+  background: transparent !important;
+}
+
+.dark-mode [class*="col-"] {
+  background: transparent !important;
+}
+
+/* Main page wrapper */
+.dark-mode .min-vh-100 {
+  background: #0a0a0a !important;
+}
+
+/* ========== IMPORTANT: OVERRIDE BOOTSTRAP ========== */
+
+/* Tables must be dark */
+.dark-mode table *,
+.dark-mode .table * {
+  background-color: inherit !important;
+}
+
+.dark-mode table,
+.dark-mode .table {
+  background-color: #121212 !important;
+}
+
+.dark-mode table thead,
+.dark-mode .table thead {
+  background-color: #1a1a1a !important;
+}
+
+/* No white anywhere in tables */
+.dark-mode table tbody tr,
+.dark-mode .table tbody tr {
+  background-color: #121212 !important;
+}
+
+.dark-mode table tbody tr:hover,
+.dark-mode .table tbody tr:hover {
+  background-color: #1a1a1a !important;
+}
+
+/* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
+/* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
+/* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
+/* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
+/* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
+
+/* Turn OFF animations for everything first */
+* {
+  animation: none !important;
+}
+
+.card,
+.badge,
+.alert,
+.list-group-item,
+.table tr,
+.table tbody tr,
+.chat-message,
+.message-bubble,
+small,
+.btn,
+.form-control,
+.nav-link,
+.dropdown-item,
+.modal,
+.offcanvas {
+  animation: none !important;
+}
+
+/* ========== STEP 2: ENABLE ANIMATIONS ONLY FOR MAJOR TILES ========== */
+
+/* ========== DASHBOARD PAGE ========== */
+
+/* Main stat cards (4 cards at top) */
+.dashboard-stats .stat-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+.dashboard-stats .stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.dashboard-stats .stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dashboard-stats .stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.dashboard-stats .stat-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* Main content sections on dashboard */
+.dashboard-main-section {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-delay: 0.5s;
+  animation-fill-mode: both;
+}
+
+/* ========== TRANSACTIONS PAGE ========== */
+
+/* Transaction summary cards (if any) */
+.transactions-stats .stat-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+/* Main transaction table container */
+.transactions-main-table {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-delay: 0.3s;
+  animation-fill-mode: both;
+}
+
+/* ========== BUDGETS PAGE ========== */
+
+/* Budget summary stats */
+.budgets-stats .stat-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+/* Individual budget cards (major cards, not rows) */
+.budget-card-major {
+  animation: fadeInUp 0.4s ease-out !important;
+  animation-fill-mode: both;
+}
+
+.budget-card-major:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.budget-card-major:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.budget-card-major:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ========== ANALYTICS PAGE ========== */
+
+/* Analytics stat cards */
+.analytics-stats .stat-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+.analytics-stats .stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.analytics-stats .stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.analytics-stats .stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.analytics-stats .stat-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* Main analytics sections */
+.analytics-section {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-delay: 0.5s;
+  animation-fill-mode: both;
+}
+
+/* ========== ADMIN PAGE ========== */
+
+/* Admin stat cards */
+.admin-stats .stat-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+.admin-stats .stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.admin-stats .stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.admin-stats .stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.admin-stats .stat-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* Main admin content sections */
+.admin-main-content {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-delay: 0.5s;
+  animation-fill-mode: both;
+}
+
+/* ========== PROFILE PAGE ========== */
+
+/* Profile main card */
+.profile-main-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+/* ========== CHATBOT PAGE ========== */
+
+/* Chat header (major section) */
+.chat-header-main {
+  animation: slideDown 0.3s ease-out !important;
+  animation-fill-mode: both;
+}
+
+/* Quick questions section (major) */
+.quick-questions-section {
+  animation: fadeInUp 0.4s ease-out !important;
+  animation-delay: 0.2s;
+  animation-fill-mode: both;
+}
+
+/* ========== KEEP HOVER ANIMATIONS ========== */
+
+/* Major tiles lift on hover */
+.stat-card:hover,
+.dashboard-main-section:hover,
+.transactions-main-table:hover,
+.budget-card-major:hover,
+.analytics-section:hover,
+.admin-main-content:hover,
+.profile-main-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+  transition: all 0.3s ease;
+}
+
+/* Small elements just change opacity on hover */
+.badge:hover,
+.table tbody tr:hover,
+small:hover {
+  transition: opacity 0.2s ease;
+}
+
+/* ========== EXCEPTIONS: NEVER ANIMATE THESE ========== */
+
+/* Badges */
+.badge,
+.badge.bg-success,
+.badge.bg-warning,
+.badge.bg-danger,
+.badge.bg-primary,
+.badge.bg-secondary {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Table rows */
+.table tbody tr,
+table tbody tr,
+.transaction-row,
+.budget-row,
+.user-row {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Chat messages */
+.chat-message,
+.message-bubble,
+.message.user,
+.message.assistant {
+  animation: none !important;
+}
+
+/* Small inline cards */
+.card-sm,
+.card-inline,
+.mini-card {
+  animation: none !important;
+}
+
+/* Navigation elements */
+.nav-link,
+.navbar-brand,
+.dropdown-item {
+  animation: none !important;
+}
+
+/* Form elements */
+.form-control,
+.form-label,
+.form-check {
+  animation: none !important;
+}
+
+/* Alerts and notifications */
+.alert {
+  animation: none !important;
+}
+
+/* List items */
+.list-group-item {
+  animation: none !important;
+}
+
+/* ========== DEFINE WHICH CARDS ARE "MAJOR" ========== */
+
+/* Add these classes to your JSX for cards that SHOULD animate */
+
+.major-card,
+.main-section-card,
+.primary-content-card,
+.stat-card,
+.dashboard-main-section,
+.transactions-main-table,
+.budget-card-major,
+.analytics-section,
+.admin-main-content,
+.profile-main-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+/* ========== PERFORMANCE: ONLY MAJOR TILES USE WILL-CHANGE ========== */
+
+.stat-card,
+.major-card,
+.main-section-card {
+  will-change: transform, box-shadow;
+}
+
+/* Remove will-change from small elements for better performance */
+.badge,
+.table tr,
+.chat-message,
+.list-group-item,
+.btn,
+small {
+  will-change: auto;
+}
+
+/* ========== ADMIN DARK MODE SPECIFIC FIXES ========== */
+
+/* Fix subtitle visibility */
+.dark-mode .admin-subtitle,
+.dark-mode .page-subtitle {
+  color: #b0b0b0 !important;
+  opacity: 1 !important;
+}
+
+/* Fix description text under headers */
+.dark-mode h2 + p.text-muted,
+.dark-mode h2 + p,
+.dark-mode h1 + p.text-muted,
+.dark-mode h1 + p {
+  color: #b0b0b0 !important;
+}
+
+/* Ensure main content cards are dark */
+.dark-mode .card-main-content,
+.dark-mode .admin-main-content,
+.dark-mode .main-section-card {
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+/* Fix card headers */
+.dark-mode .card-header {
+  background: #1a1a1a !important;
+  border-bottom: 1px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+/* Remove any bg-white classes in dark mode */
+.dark-mode .bg-white,
+.dark-mode [class*="bg-white"] {
+  background: #121212 !important;
+}
+
+/* ========== TABLE CONSISTENCY ========== */
+
+/* Force all tables dark in dark mode */
+.dark-mode table,
+.dark-mode .table,
+.dark-mode table *,
+.dark-mode .table * {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+}
+
+.dark-mode table thead,
+.dark-mode .table thead,
+.dark-mode table thead * {
+  background-color: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+.dark-mode table tbody tr:hover,
+.dark-mode .table tbody tr:hover {
+  background-color: #1a1a1a !important;
+}
+
+/* ========== ENSURE CONSISTENT BACKGROUNDS ========== */
+
+.dark-mode body {
+  background: #0a0a0a !important;
+}
+
+.dark-mode #root {
+  background: #0a0a0a !important;
+}
+
+.dark-mode .min-vh-100 {
+  background: #0a0a0a !important;
+}
+
+.dark-mode .container,
+.dark-mode .container-fluid,
+.dark-mode .row,
+.dark-mode [class*="col-"] {
+  background: transparent !important;
+}
+
+/* ========== TEXT VISIBILITY EVERYWHERE ========== */
+
+.dark-mode small,
+.dark-mode .small,
+.dark-mode small.text-muted {
+  color: #b0b0b0 !important;
+  font-weight: 500 !important;
+}
+
+.dark-mode .text-muted {
+  color: #a0a0a0 !important;
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode h5,
+.dark-mode h6 {
+  color: #ffffff !important;
+}
+
+.dark-mode p {
+  color: #e0e0e0 !important;
+}
+
+/* ========== STEP 1: DISABLE ALL ANIMATIONS BY DEFAULT ========== */
+
+/* Turn OFF animations for everything first */
+* {
+  animation: none !important;
+}
+
+.card,
+.badge,
+.alert,
+.list-group-item,
+.table tr,
+.table tbody tr,
+.chat-message,
+.message-bubble,
+small,
+.btn,
+.form-control,
+.nav-link,
+.dropdown-item,
+.modal,
+.offcanvas {
+  animation: none !important;
+}
+
+/* ========== STEP 2: ENABLE ANIMATIONS ONLY FOR MAJOR TILES ========== */
+
+/* ========== DASHBOARD PAGE ========== */
+
+/* Main stat cards (4 cards at top) */
+.dashboard-stats .stat-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+.dashboard-stats .stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.dashboard-stats .stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dashboard-stats .stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.dashboard-stats .stat-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* Main content sections on dashboard */
+.dashboard-main-section {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-delay: 0.5s;
+  animation-fill-mode: both;
+}
+
+/* ========== TRANSACTIONS PAGE ========== */
+
+/* Transaction summary cards (if any) */
+.transactions-stats .stat-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+/* Main transaction table container */
+.transactions-main-table {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-delay: 0.3s;
+  animation-fill-mode: both;
+}
+
+/* ========== BUDGETS PAGE ========== */
+
+/* Budget summary stats */
+.budgets-stats .stat-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+/* Individual budget cards (major cards, not rows) */
+.budget-card-major {
+  animation: fadeInUp 0.4s ease-out !important;
+  animation-fill-mode: both;
+}
+
+.budget-card-major:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.budget-card-major:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.budget-card-major:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ========== ANALYTICS PAGE ========== */
+
+/* Analytics stat cards */
+.analytics-stats .stat-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+.analytics-stats .stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.analytics-stats .stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.analytics-stats .stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.analytics-stats .stat-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* Main analytics sections */
+.analytics-section {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-delay: 0.5s;
+  animation-fill-mode: both;
+}
+
+/* ========== ADMIN PAGE ========== */
+
+/* Admin stat cards */
+.admin-stats .stat-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+.admin-stats .stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.admin-stats .stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.admin-stats .stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.admin-stats .stat-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* Main admin content sections */
+.admin-main-content {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-delay: 0.5s;
+  animation-fill-mode: both;
+}
+
+/* ========== PROFILE PAGE ========== */
+
+/* Profile main card */
+.profile-main-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+/* ========== CHATBOT PAGE ========== */
+
+/* Chat header (major section) */
+.chat-header-main {
+  animation: slideDown 0.3s ease-out !important;
+  animation-fill-mode: both;
+}
+
+/* Quick questions section (major) */
+.quick-questions-section {
+  animation: fadeInUp 0.4s ease-out !important;
+  animation-delay: 0.2s;
+  animation-fill-mode: both;
+}
+
+/* ========== KEEP HOVER ANIMATIONS ========== */
+
+/* Major tiles lift on hover */
+.stat-card:hover,
+.dashboard-main-section:hover,
+.transactions-main-table:hover,
+.budget-card-major:hover,
+.analytics-section:hover,
+.admin-main-content:hover,
+.profile-main-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+  transition: all 0.3s ease;
+}
+
+/* Small elements just change opacity on hover */
+.badge:hover,
+.table tbody tr:hover,
+small:hover {
+  transition: opacity 0.2s ease;
+}
+
+/* ========== EXCEPTIONS: NEVER ANIMATE THESE ========== */
+
+/* Badges */
+.badge,
+.badge.bg-success,
+.badge.bg-warning,
+.badge.bg-danger,
+.badge.bg-primary,
+.badge.bg-secondary {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Table rows */
+.table tbody tr,
+table tbody tr,
+.transaction-row,
+.budget-row,
+.user-row {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Chat messages */
+.chat-message,
+.message-bubble,
+.message.user,
+.message.assistant {
+  animation: none !important;
+}
+
+/* Small inline cards */
+.card-sm,
+.card-inline,
+.mini-card {
+  animation: none !important;
+}
+
+/* Navigation elements */
+.nav-link,
+.navbar-brand,
+.dropdown-item {
+  animation: none !important;
+}
+
+/* Form elements */
+.form-control,
+.form-label,
+.form-check {
+  animation: none !important;
+}
+
+/* Alerts and notifications */
+.alert {
+  animation: none !important;
+}
+
+/* List items */
+.list-group-item {
+  animation: none !important;
+}
+
+/* ========== DEFINE WHICH CARDS ARE "MAJOR" ========== */
+
+/* Add these classes to your JSX for cards that SHOULD animate */
+
+.major-card,
+.main-section-card,
+.primary-content-card,
+.stat-card,
+.dashboard-main-section,
+.transactions-main-table,
+.budget-card-major,
+.analytics-section,
+.admin-main-content,
+.profile-main-card {
+  animation: fadeInUp 0.5s ease-out !important;
+  animation-fill-mode: both;
+}
+
+/* ========== PERFORMANCE: ONLY MAJOR TILES USE WILL-CHANGE ========== */
+
+.stat-card,
+.major-card,
+.main-section-card {
+  will-change: transform, box-shadow;
+}
+
+/* Remove will-change from small elements for better performance */
+.badge,
+.table tr,
+.chat-message,
+.list-group-item,
+.btn,
+small {
+  will-change: auto;
+}
+
+/* ========== ADMIN DARK MODE SPECIFIC FIXES ========== */
+
+/* Fix subtitle visibility */
+.dark-mode .admin-subtitle,
+.dark-mode .page-subtitle {
+  color: #b0b0b0 !important;
+  opacity: 1 !important;
+}
+
+/* Fix description text under headers */
+.dark-mode h2 + p.text-muted,
+.dark-mode h2 + p,
+.dark-mode h1 + p.text-muted,
+.dark-mode h1 + p {
+  color: #b0b0b0 !important;
+}
+
+/* Ensure main content cards are dark */
+.dark-mode .card-main-content,
+.dark-mode .admin-main-content,
+.dark-mode .main-section-card {
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+/* Fix card headers */
+.dark-mode .card-header {
+  background: #1a1a1a !important;
+  border-bottom: 1px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+/* Remove any bg-white classes in dark mode */
+.dark-mode .bg-white,
+.dark-mode [class*="bg-white"] {
+  background: #121212 !important;
+}
+
+/* ========== TABLE CONSISTENCY ========== */
+
+/* Force all tables dark in dark mode */
+.dark-mode table,
+.dark-mode .table,
+.dark-mode table *,
+.dark-mode .table * {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+}
+
+.dark-mode table thead,
+.dark-mode .table thead,
+.dark-mode table thead * {
+  background-color: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+.dark-mode table tbody tr:hover,
+.dark-mode .table tbody tr:hover {
+  background-color: #1a1a1a !important;
+}
+
+/* ========== ENSURE CONSISTENT BACKGROUNDS ========== */
+
+.dark-mode body {
+  background: #0a0a0a !important;
+}
+
+.dark-mode #root {
+  background: #0a0a0a !important;
+}
+
+.dark-mode .min-vh-100 {
+  background: #0a0a0a !important;
+}
+
+.dark-mode .container,
+.dark-mode .container-fluid,
+.dark-mode .row,
+.dark-mode [class*="col-"] {
+  background: transparent !important;
+}
+
+/* ========== TEXT VISIBILITY EVERYWHERE ========== */
+
+.dark-mode small,
+.dark-mode .small,
+.dark-mode small.text-muted {
+  color: #b0b0b0 !important;
+  font-weight: 500 !important;
+}
+
+.dark-mode .text-muted {
+  color: #a0a0a0 !important;
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode h5,
+.dark-mode h6 {
+  color: #ffffff !important;
+}
+
+.dark-mode p {
+  color: #e0e0e0 !important;
+}
+
+/* ========================================
+   ADMIN BUDGET OVERVIEW CLICKABLE STYLES
+   ======================================== */
+
+/* Make budget overview alert look clickable */
+.alert.alert-info[style*="cursor: pointer"] {
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.alert.alert-info[style*="cursor: pointer"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.alert.alert-info[style*="cursor: pointer"]:hover::before {
+  left: 100%;
+}
+
+.alert.alert-info[style*="cursor: pointer"]:hover {
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+  border-color: #6366f1;
+}
+
+/* Dark mode support for clickable alert */
+.dark-mode .alert.alert-info[style*="cursor: pointer"] {
+  background: rgba(99, 102, 241, 0.15) !important;
+  border-color: #6366f1 !important;
+  color: #93c5fd !important;
+}
+
+.dark-mode .alert.alert-info[style*="cursor: pointer"]:hover {
+  background: rgba(99, 102, 241, 0.25) !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4) !important;
+}
+
+/* Receipt Preview Modal Styles */
+.receipt-preview-modal .modal-dialog {
+  max-width: 800px;
+}
+
+.receipt-preview-container {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.image-preview-wrapper img {
+  transition: transform 0.3s ease;
+}
+
+.image-preview-wrapper img:hover {
+  transform: scale(1.02);
+}
+
+.pdf-preview-wrapper iframe {
+  border-radius: 8px;
+}
+
+/* Zoom animation */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.receipt-preview-modal .modal-content {
+  animation: zoomIn 0.3s ease;
+}
+
+/* ========================================
+   BOTTOM PADDING - PREVENT TOUCHING WINDOW BOTTOM
+   ======================================== 
+
+/* Add bottom padding to all main content areas 
+.container-fluid,
+.container {
+  padding-bottom: 1rem !important;
+  margin-bottom: 1rem !important;
+}
+
+/* Extra space for last cards on page 
+.card:last-child,
+.row:last-child {
+  margin-bottom: 0.5rem !important;
+}
+
+/* Specific pages that need extra bottom space 
+body {
+  padding-bottom: 1rem;
+}
+
+/* Ensure chat interface has bottom padding 
+.chat-container,
+.chat-messages {
+  padding-bottom: 1rem !important;
+  margin-bottom: 1rem !important;
+}*/
+
+/* ========================================
+   CHATBOT STYLING - Add to App.css
+   ======================================== */
+
+/* Typing indicator animation */
+.typing-indicator {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px;
+}
+
+.typing-indicator span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6366f1;
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: scale(0.8) translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: scale(1) translateY(-10px);
+    opacity: 1;
+  }
+}
+
+/* Chat message animations */
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-bubble {
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+/* System notification animation */
+@keyframes badgePop {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.system-notification {
+  animation: badgePop 0.4s ease-out;
+}
+
+/* Dark mode chat */
+.dark-mode [style*="background: linear-gradient(to bottom, #f9fafb, #ffffff)"] {
+  background: linear-gradient(to bottom, #0a0a0a, #121212) !important;
+}
+
+.dark-mode .chat-bubble-assistant {
+  background: #1a1a1a !important;
+  border-color: #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+/* Scrollbar for chat */
+.overflow-auto::-webkit-scrollbar {
+  width: 6px;
+}
+
+.overflow-auto::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.overflow-auto::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.overflow-auto::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* ========================================
+   NAVIGATION COMPONENT STYLES
+   Add to: finflow-react/src/App.css
+   ======================================== */
+
+.navbar-modern {
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.nav-link-modern {
+  position: relative;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.nav-link-modern:hover {
+  background: rgba(99, 102, 241, 0.05);
+  color: #6366f1 !important;
+}
+
+.dark-mode .nav-link-modern:hover {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.nav-link-modern.active {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.1),
+    rgba(139, 92, 246, 0.1)
+  );
+  color: #6366f1 !important;
+  font-weight: 600;
+}
+
+.nav-link-modern.active::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 2px;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar-toggler {
+  border: none !important;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none !important;
+}
+
+/* Dropdown Styles */
+.nav-dropdown-modern .dropdown-menu {
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  padding: 0.5rem;
+  min-width: 200px;
+}
+
+.dark-mode .nav-dropdown-modern .dropdown-menu {
+  background: #1f2937;
+  border-color: #374151;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.nav-dropdown-modern .dropdown-item {
+  border-radius: 8px;
+  padding: 0.625rem 1rem;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.nav-dropdown-modern .dropdown-item:hover {
+  background: rgba(99, 102, 241, 0.05);
+  color: #6366f1;
+}
+
+.dark-mode .nav-dropdown-modern .dropdown-item {
+  color: #e5e7eb;
+}
+
+.dark-mode .nav-dropdown-modern .dropdown-item:hover {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.nav-dropdown-modern .dropdown-divider {
+  border-color: #e5e7eb;
+  margin: 0.5rem 0;
+}
+
+.dark-mode .nav-dropdown-modern .dropdown-divider {
+  border-color: #374151;
+}
+
+/* Mobile Responsive */
+@media (max-width: 991px) {
+  .nav-link-modern.active::after {
+    display: none;
+  }
+}
+
+/* ========================================
+   RESTRICTION WARNING STYLES
+   Add to: finflow-react/src/App.css
+   ======================================== */
+
+/* Pulsing animation for restriction warning icon */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Custom tooltip styling */
+.custom-tooltip .tooltip-inner {
+  background-color: #dc2626;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+  max-width: 300px;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.custom-tooltip .tooltip-arrow::before {
+  border-bottom-color: #dc2626;
+}
+
+/* Dark mode tooltip */
+.dark-mode .custom-tooltip .tooltip-inner {
+  background-color: #ef4444;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
