@@ -1,21 +1,3 @@
-// const express = require("express");
-// const checkRestriction = require("../middleware/checkRestriction");
-// const router = express.Router();
-// const {
-//   getTransactions,
-//   getTransaction,
-//   createTransaction,
-//   updateTransaction,
-//   deleteTransaction,
-//   getStats,
-// } = require("../controllers/transactionController");
-// const { protect } = require("../middleware/auth");
-// const {
-//   transactionValidation,
-//   validateRequest,
-// } = require("../middleware/validator");
-// const upload = require("../middleware/upload");
-
 const express = require("express");
 const router = express.Router();
 const checkRestriction = require("../middleware/checkRestriction");
@@ -29,6 +11,10 @@ const {
   getStats,
 } = require("../controllers/transactionController");
 const { protect } = require("../middleware/auth");
+const {
+  transactionValidation,
+  validateRequest,
+} = require("../middleware/validator");
 
 /**
  * @swagger
@@ -114,9 +100,14 @@ router.get("/stats", getStats);
  *       201:
  *         description: Transaction created successfully
  */
-// router.post("/", upload.single("receipt"), createTransaction);
-// router.post("/", protect, checkRestriction, createTransaction);
-router.post("/", checkRestriction, upload.single("receipt"), createTransaction);
+router.post(
+  "/",
+  checkRestriction,
+  upload.single("receipt"), // parse multipart first so the validators can see the form fields
+  transactionValidation,
+  validateRequest,
+  createTransaction
+);
 
 /**
  * @swagger
@@ -173,8 +164,6 @@ router.get("/:id", getTransaction);
  *       200:
  *         description: Transaction updated successfully
  */
-// router.put("/:id", updateTransaction);
-// router.put("/:id", protect, checkRestriction, updateTransaction);
 router.put("/:id", checkRestriction, updateTransaction);
 
 /**
@@ -195,8 +184,6 @@ router.put("/:id", checkRestriction, updateTransaction);
  *       200:
  *         description: Transaction deleted successfully
  */
-// router.delete("/:id", deleteTransaction);
-// router.delete("/:id", protect, checkRestriction, deleteTransaction);
 router.delete("/:id", checkRestriction, deleteTransaction);
 
 module.exports = router;

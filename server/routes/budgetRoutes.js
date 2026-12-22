@@ -75,8 +75,7 @@ router.get("/", getBudgets);
  *       201:
  *         description: Budget created successfully
  */
-// router.post("/", budgetValidation, validateRequest, createBudget);
-router.post("/", protect, checkRestriction, createBudget);
+router.post("/", checkRestriction, budgetValidation, validateRequest, createBudget);
 
 /**
  * @swagger
@@ -133,8 +132,7 @@ router.get("/:id", getBudget);
  *       200:
  *         description: Budget updated successfully
  */
-// router.put("/:id", updateBudget);
-router.put("/:id", protect, checkRestriction, updateBudget);
+router.put("/:id", checkRestriction, updateBudget);
 
 /**
  * @swagger
@@ -154,7 +152,6 @@ router.put("/:id", protect, checkRestriction, updateBudget);
  *       200:
  *         description: Budget deleted successfully
  */
-// router.delete("/:id", deleteBudget);
-router.delete("/:id", protect, checkRestriction, deleteBudget);
+router.delete("/:id", checkRestriction, deleteBudget);
 
 module.exports = router;

@@ -163,6 +163,9 @@ exports.updateBudget = async (req, res) => {
       });
     }
 
+    // Ownership can never be changed through this endpoint
+    delete req.body.user;
+
     budget = await Budget.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       runValidators: true,
