@@ -125,6 +125,9 @@ exports.updateTransaction = async (req, res) => {
       });
     }
 
+    // Ownership can never be changed through this endpoint
+    delete req.body.user;
+
     transaction = await Transaction.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       runValidators: true,

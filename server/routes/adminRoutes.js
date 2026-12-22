@@ -4,7 +4,6 @@ const {
   getAllUsers,
   getUser,
   updateUserRole,
-  deleteUser,
   getSystemStats,
   getAllTransactions,
   getAllBudgets,
@@ -22,7 +21,7 @@ const { protect, authorize } = require("../middleware/auth");
  *   description: Admin operations (Admin only)
  */
 
-// All routes are protected and admin only (ONLY ONCE!)
+// All routes below require a logged-in admin
 router.use(protect);
 router.use(authorize("admin"));
 
@@ -60,7 +59,6 @@ router.get("/users/:id", getUser);
  *       - bearerAuth: []
  */
 router.put("/users/:id/role", updateUserRole);
-// router.put("/users/:userId/restriction", toggleUserRestriction);
 
 /**
  * @swagger
@@ -71,8 +69,6 @@ router.put("/users/:id/role", updateUserRole);
  *     security:
  *       - bearerAuth: []
  */
-// router.delete("/users/:id", deleteUser);
-// router.delete("/users/:id", protect, adminOnly, deleteUser);
 router.delete("/users/:userId/complete", deleteUserCompletely);
 
 // ========== SYSTEM STATS ROUTES ==========
@@ -136,6 +132,5 @@ router.get("/budgets", getAllBudgets);
  */
 router.delete("/budgets/:id", deleteAnyBudget);
 
-// router.put("/users/:id/restriction", protect, adminOnly, toggleUserRestriction);
 router.put("/users/:userId/restriction", toggleUserRestriction);
 module.exports = router;
